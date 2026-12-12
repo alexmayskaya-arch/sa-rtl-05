@@ -1,0 +1,326 @@
+{
+  "clock": "2026-12-17T12:00:00+03:00",
+  "pilot_key": "RTL-05",
+  "channel": "WEB",
+  "surface": "CART",
+  "placement_config": [
+    {
+      "scope": "GLOBAL",
+      "show_enabled": true,
+      "version": 3,
+      "effective_at": "2026-12-17T10:00:00+03:00",
+      "snapshot_at": "2026-12-17T11:55:00+03:00"
+    },
+    {
+      "scope": "CART",
+      "show_enabled": true,
+      "version": 3,
+      "effective_at": "2026-12-17T10:00:00+03:00",
+      "snapshot_at": "2026-12-17T11:55:00+03:00"
+    },
+    {
+      "scope": "PDP",
+      "show_enabled": true,
+      "version": 3,
+      "effective_at": "2026-12-17T10:00:00+03:00",
+      "snapshot_at": "2026-12-17T11:55:00+03:00"
+    }
+  ],
+  "pilot_assignment": [
+    {
+      "assignment_id": "20000000-0000-4000-8000-000000000001",
+      "pilot_key": "RTL-05",
+      "customer_ref": "10000000-0000-4000-8000-000000000001",
+      "cohort": "TEST",
+      "assigned_at": "2026-12-16T12:00:00+03:00"
+    },
+    {
+      "assignment_id": "20000000-0000-4000-8000-000000000002",
+      "pilot_key": "RTL-05",
+      "customer_ref": "10000000-0000-4000-8000-000000000002",
+      "cohort": "CONTROL",
+      "assigned_at": "2026-12-16T12:00:00+03:00"
+    }
+  ],
+  "profiles": [
+    {
+      "name": "Лена",
+      "role": "BUYER",
+      "customer_ref": "10000000-0000-4000-8000-000000000001",
+      "cart_id": "60000000-0000-4000-8000-000000000001",
+      "cart": [
+        {
+          "product_id": 101,
+          "quantity": 1
+        }
+      ],
+      "crm": {
+        "consent_granted": true,
+        "opt_out": false,
+        "age_band": "UNKNOWN",
+        "checked_at": "2026-12-17T12:00:00+03:00"
+      }
+    },
+    {
+      "name": "Илья",
+      "role": "BUYER",
+      "customer_ref": "10000000-0000-4000-8000-000000000002",
+      "cart_id": "60000000-0000-4000-8000-000000000002",
+      "cart": [
+        {
+          "product_id": 101,
+          "quantity": 1
+        }
+      ],
+      "crm": {
+        "consent_granted": true,
+        "opt_out": false,
+        "age_band": "UNKNOWN",
+        "checked_at": "2026-12-17T12:00:00+03:00"
+      }
+    },
+    {
+      "name": "Вера",
+      "role": "SUPPORT"
+    }
+  ],
+  "catalog": [
+    {
+      "product_id": 101,
+      "title": "Льняная скатерть",
+      "price_rub": 3900,
+      "category_id": 10,
+      "available": true,
+      "sensitive": false,
+      "age_18_plus": false
+    },
+    {
+      "product_id": 201,
+      "title": "Льняные салфетки",
+      "price_rub": 790,
+      "category_id": 20,
+      "available": true,
+      "sensitive": false,
+      "age_18_plus": false,
+      "description": "Две салфетки из льна в тон скатерти, 40 × 40 см."
+    },
+    {
+      "product_id": 202,
+      "title": "Подставки под горячее",
+      "price_rub": 590,
+      "category_id": 21,
+      "available": true,
+      "sensitive": false,
+      "age_18_plus": false,
+      "description": "Две круглые подставки из натурального волокна, диаметр 18 см."
+    },
+    {
+      "product_id": 203,
+      "title": "Резервный товар",
+      "price_rub": 490,
+      "category_id": 20,
+      "available": true,
+      "sensitive": true,
+      "age_18_plus": false
+    },
+    {
+      "product_id": 204,
+      "title": "Товар с ограничением",
+      "price_rub": 690,
+      "category_id": 20,
+      "available": true,
+      "sensitive": false,
+      "age_18_plus": true
+    },
+    {
+      "product_id": 205,
+      "title": "Набор для сервировки",
+      "price_rub": 990,
+      "category_id": 20,
+      "available": false,
+      "sensitive": false,
+      "age_18_plus": false
+    },
+    {
+      "product_id": 206,
+      "title": "Набор посуды",
+      "price_rub": 1100,
+      "category_id": 22,
+      "available": true,
+      "sensitive": false,
+      "age_18_plus": false
+    }
+  ],
+  "product_ref": [
+    {
+      "product_id": 101,
+      "snapshot_at": "2026-12-17T00:00:00+03:00",
+      "popular_rank": 1
+    },
+    {
+      "product_id": 201,
+      "snapshot_at": "2026-12-17T00:00:00+03:00",
+      "popular_rank": 2
+    },
+    {
+      "product_id": 202,
+      "snapshot_at": "2026-12-17T00:00:00+03:00",
+      "popular_rank": 3
+    },
+    {
+      "product_id": 203,
+      "snapshot_at": "2026-12-17T00:00:00+03:00",
+      "popular_rank": 4
+    },
+    {
+      "product_id": 204,
+      "snapshot_at": "2026-12-17T00:00:00+03:00",
+      "popular_rank": 5
+    },
+    {
+      "product_id": 205,
+      "snapshot_at": "2026-12-17T00:00:00+03:00",
+      "popular_rank": 6
+    },
+    {
+      "product_id": 206,
+      "snapshot_at": "2026-12-17T00:00:00+03:00",
+      "popular_rank": 7
+    }
+  ],
+  "co_purchase_pair": [
+    {
+      "anchor_id": 101,
+      "candidate_id": 201,
+      "pair_count": 42,
+      "computed_at": "2026-12-17T00:00:00+03:00"
+    },
+    {
+      "anchor_id": 101,
+      "candidate_id": 202,
+      "pair_count": 42,
+      "computed_at": "2026-12-17T00:00:00+03:00"
+    },
+    {
+      "anchor_id": 101,
+      "candidate_id": 203,
+      "pair_count": 98,
+      "computed_at": "2026-12-17T00:00:00+03:00"
+    },
+    {
+      "anchor_id": 101,
+      "candidate_id": 204,
+      "pair_count": 86,
+      "computed_at": "2026-12-17T00:00:00+03:00"
+    },
+    {
+      "anchor_id": 101,
+      "candidate_id": 205,
+      "pair_count": 64,
+      "computed_at": "2026-12-17T00:00:00+03:00"
+    },
+    {
+      "anchor_id": 101,
+      "candidate_id": 206,
+      "pair_count": 50,
+      "computed_at": "2026-12-17T00:00:00+03:00"
+    }
+  ],
+  "interest_signal": [
+    {
+      "category_id": 20,
+      "assignment_id": "20000000-0000-4000-8000-000000000001",
+      "score": 0.85,
+      "valid_until": "2026-12-17T18:00:00+03:00"
+    },
+    {
+      "category_id": 21,
+      "assignment_id": "20000000-0000-4000-8000-000000000001",
+      "score": 0.55,
+      "valid_until": "2026-12-17T18:00:00+03:00"
+    }
+  ],
+  "campaign_rule": [
+    {
+      "rule_id": "40000000-0000-4000-8000-000000000001",
+      "version": 3,
+      "offer_id": "50000000-0000-4000-8000-000000000001",
+      "surface": "CART",
+      "category_id": 20,
+      "active_from": "2026-12-17T10:00:00+03:00",
+      "active_to": "2026-12-17T13:00:00+03:00"
+    },
+    {
+      "rule_id": "40000000-0000-4000-8000-000000000002",
+      "version": 3,
+      "offer_id": "50000000-0000-4000-8000-000000000001",
+      "surface": "CART",
+      "category_id": 21,
+      "active_from": "2026-12-17T10:00:00+03:00",
+      "active_to": "2026-12-17T13:00:00+03:00"
+    },
+    {
+      "rule_id": "40000000-0000-4000-8000-000000000003",
+      "version": 3,
+      "offer_id": "50000000-0000-4000-8000-000000000001",
+      "surface": "PDP",
+      "category_id": 22,
+      "active_from": "2026-12-17T10:00:00+03:00",
+      "active_to": "2026-12-17T13:00:00+03:00"
+    }
+  ],
+  "management": {
+    "crm_mode": "OK",
+    "catalog_mode": "OK",
+    "crm_deadline_ms": 120,
+    "api_target_p95_ms": 300,
+    "ui_deadline_ms": 350
+  },
+  "example": {
+    "request": {
+      "request_id": "70000000-0000-4000-8000-000000000001",
+      "customer_ref": "10000000-0000-4000-8000-000000000001",
+      "channel": "WEB",
+      "surface": "CART",
+      "cart_id": "60000000-0000-4000-8000-000000000001",
+      "item_ids": [
+        101
+      ]
+    },
+    "response": {
+      "decision_id": "80000000-0000-4000-8000-000000000001",
+      "expires_at": "2026-12-17T12:10:00+03:00",
+      "items": [
+        {
+          "product_id": 201,
+          "offer_id": "50000000-0000-4000-8000-000000000001",
+          "rank": 1
+        },
+        {
+          "product_id": 202,
+          "offer_id": "50000000-0000-4000-8000-000000000001",
+          "rank": 2
+        }
+      ]
+    },
+    "event": {
+      "event_id": "90000000-0000-4000-8000-000000000001",
+      "type": "impression",
+      "decision_id": "80000000-0000-4000-8000-000000000001",
+      "customer_ref": "10000000-0000-4000-8000-000000000001",
+      "product_ids": [
+        201,
+        202
+      ],
+      "channel": "WEB",
+      "surface": "CART",
+      "shown_at": "2026-12-17T12:00:00.250+03:00"
+    },
+    "excluded": {
+      "203": "SENSITIVE",
+      "204": "AGE_NOT_CONFIRMED",
+      "205": "UNAVAILABLE",
+      "206": "NO_CART_RULE"
+    }
+  }
+}

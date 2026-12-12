@@ -1,0 +1,63 @@
+@startuml
+!pragma teoz true
+hide footbox
+skinparam dpi 205
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam sequence {
+  ArrowColor #315848
+  LifeLineBorderColor #97AA9F
+  ParticipantBorderColor #315848
+  ParticipantBackgroundColor #EAF4EF
+  ParticipantFontColor #18352C
+  GroupBorderColor #91A99E
+  GroupHeaderFontColor #18352C
+}
+skinparam NoteBackgroundColor #F1F5F2
+skinparam NoteBorderColor #BACBC1
+
+actor "Покупатель" as Buyer
+participant "Онлайн-витрина" as Shop
+participant "API рекомендаций" as Api
+database "База\nрекомендаций" as Db
+participant "CRM / Лояльность" as Crm
+participant "Каталог" as Cat
+participant "DWH" as Dwh
+
+Buyer -> Shop : Открыть корзину
+Shop --> Buyer : Корзина доступна сразу
+Shop -> Api : sync · POST /v1/recommendations\nrequest_id, customer_ref, WEB, CART,\ncart_id, item_ids
+Api -> Db : sync · Группа и настройки показа\npilot_key, customer_ref, surface
+Db --> Api : assignment_id, cohort, show_enabled
+opt Показ включён и покупатель в TEST
+  Api -> Crm : sync · Проверить доступ\ncustomer_ref
+  Crm --> Api : consent_granted, opt_out,\nage_band, checked_at или ошибка
+end
+
+opt Показ включён, TEST, согласие есть, opt_out = false
+  Api -> Db : sync · Запрос подбора\nassignment_id, item_ids, surface
+  Db --> Api : пары покупок, интересы, версии правил
+  opt Есть кандидаты из актуальных данных
+    Api -> Cat : sync · Проверить товары\nitem_ids, candidate_ids
+    Cat --> Api : доступность, категория,\nsensitive, age_18_plus или ошибка
+    Api -> Api : При успешном ответе\nфильтры, правила, ранжирование
+  end
+end
+opt База доступна и позволяет дедлайн
+  Api -> Db : sync · Сохранить решение и позиции\nrequest_id, причина, проверка согласия,\nтовары, места, версии правил
+  Db --> Api : decision_id или ошибка записи
+end
+alt Есть подходящие товары и решение сохранено
+  Api --> Shop : 200 · decision_id, expires_at,\nitems: product_id, offer_id, rank
+  Shop --> Buyer : Показать полку с предложениями
+  Shop ->> Dwh : async · impression после показа\n event_id, decision_id, product_ids,\ncustomer_ref, channel, surface, shown_at
+else Штатный пропуск · отказ / контроль / нет кандидатов
+  Api --> Shop : 200 · decision_id, items: []
+  Shop --> Buyer : Корзина без рекомендаций
+else Технический сбой · CRM / каталог / база / дедлайн
+  Api --> Shop : 503, если ответ успел прийти
+  Shop --> Buyer : Корзина без рекомендаций
+end
+@enduml
